@@ -1,0 +1,26 @@
+{
+  "expo": {
+    "name": "ALKONA",
+    "slug": "alkona",
+    "scheme": "alkona",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "plugins": [
+      "expo-router",
+      ["expo-image-picker", {
+        "photosPermission": "يسمح ALKONA بالوصول إلى صورك لاختيار المحتوى الذي تريد نشره.",
+        "cameraPermission": "يسمح ALKONA باستخدام الكاميرا لالتقاط الصور والفيديوهات."
+      }]
+    ],
+    "android": {
+      "package": "com.alkona.social",
+      "edgeToEdgeEnabled": true
+    },
+    "ios": {
+      "bundleIdentifier": "com.alkona.social",
+      "supportsTablet": true
+    }
+  }
+}
