@@ -75,7 +75,7 @@ export default function AuthScreen() {
         <View style={s.card}>
           <Text style={s.title}>{mode === "signup" ? "انضم إلى ألكونا" : "مرحباً بعودتك"}</Text>
           <Text style={s.hint}>{mode === "signup" ? "أنشئ حسابك وابدأ رحلتك" : "سجّل الدخول إلى حسابك"}</Text>
-          {mode === "signup" && <TextInput value={username} onChangeText={setUsername} placeholder="اسم المستخدم" placeholderTextColor={theme.muted} autoCapitalize="none" style={s.input}/>}
+          {mode === "signup" && <TextInput value={username} onChangeText={setUsername} placeholder="اسم المستخدم" placeholderTextColor={theme.muted} autoCapitalize="none" maxLength={30} style={s.input}/>}
           <TextInput value={email} onChangeText={setEmail} placeholder="البريد الإلكتروني" placeholderTextColor={theme.muted} keyboardType="email-address" autoCapitalize="none" style={s.input}/>
           <TextInput value={password} onChangeText={setPassword} placeholder="كلمة المرور (8 أحرف على الأقل)" placeholderTextColor={theme.muted} secureTextEntry style={s.input}/>
           <Pressable style={[s.submit, busy && {opacity:0.6}]} disabled={busy} onPress={submit}>
