@@ -52,6 +52,11 @@ jobs:
         run: npm install
       - name: Generate native Android project
         run: npx expo prebuild --platform android --no-install
+      - name: Diagnose Expo Android autolinking
+        run: |
+          npm ls expo expo-modules-autolinking expo-modules-core expo-image-picker --depth=4 || true
+          find node_modules -name expo-module.config.json -print -exec cat {} \\\; || true
+          find node_modules -path '*/android/build.gradle' -o -path '*/android/build.gradle.kts' | head -80
       - name: Build installable debug APK
         working-directory: android
         run: ./gradlew assembleDebug
