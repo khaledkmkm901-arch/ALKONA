@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { View, Text, ScrollView, Pressable, StyleSheet, Image, RefreshControl, ActivityIndicator, Alert } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
+import { router } from "expo-router";
 import { theme } from "../../src/theme";
 import { supabase } from "../../src/supabase";
 
@@ -69,7 +70,7 @@ export default function HomeScreen() {
            {!!post.body&&<Text style={s.caption}>{post.body}</Text>}
            <View style={s.actions}>
              <Pressable style={s.action} disabled={busyLike===post.id} onPress={()=>toggleLike(post)}><Ionicons name={liked?"heart":"heart-outline"} color={liked?theme.danger:theme.text} size={22}/><Text style={s.actionText}>{post.post_likes?.length||0}</Text></Pressable>
-             <Pressable style={s.action} onPress={()=>Alert.alert("التعليقات","ستتوفر شاشة التعليقات في التحديث التالي.")}><Ionicons name="chatbubble-outline" color={theme.text} size={21}/><Text style={s.actionText}>تعليق</Text></Pressable>
+             <Pressable style={s.action} onPress={()=>router.push({pathname:"/comments/[id]",params:{id:post.id}})}><Ionicons name="chatbubble-outline" color={theme.text} size={21}/><Text style={s.actionText}>تعليق</Text></Pressable>
              <Pressable style={s.action} onPress={()=>Alert.alert("مشاركة","مشاركة المنشور ستتوفر في التحديث التالي.")}><Ionicons name="share-social-outline" color={theme.text} size={21}/></Pressable>
              <View style={{flex:1}}/><Ionicons name="bookmark-outline" color={theme.text} size={21}/>
            </View>
